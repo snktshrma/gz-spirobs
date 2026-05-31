@@ -16,6 +16,13 @@ ROS colon workspace will also work.
 colcon build --merge-install --symlink-install --install-base $CONDA_PREFIX --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DPython3_EXECUTABLE:PATH=$CONDA_PREFIX/bin/python --packages-select gz_spirob_description gz_spirob_gazebo
 ```
 
+For kilted-jetty, ubuntu 24.04, native:
+(extra cmake flags for my personal system config)
+
+```bash
+colcon build --cmake-args -DBUILD_TESTING=OFF     -DPython3_EXECUTABLE=/usr/bin/python3     -Dgz-cmake_DIR=/opt/ros/kilted/opt/gz_cmake_vendor/extra_cmake/lib/cmake/gz-cmake     -Dgz-sim_DIR=/opt/ros/kilted/opt/gz_sim_vendor/extra_cmake/lib/cmake/gz-sim
+```
+
 Run the simulation
 
 ```bash

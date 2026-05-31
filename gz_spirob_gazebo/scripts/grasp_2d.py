@@ -4,10 +4,16 @@ Simple grasping script for 2D SpiRob
 
 import time
 
-from gz.msgs.double_pb2 import Double
-from gz.msgs.stringmsg_pb2 import StringMsg
-from gz.msgs.vector3d_pb2 import Vector3d
-from gz.transport import Node
+try:
+    from gz.msgs.double_pb2 import Double
+    from gz.msgs.stringmsg_pb2 import StringMsg
+    from gz.msgs.vector3d_pb2 import Vector3d
+    from gz.transport import Node
+except:
+    from gz.msgs11.double_pb2 import Double
+    from gz.msgs11.stringmsg_pb2 import StringMsg
+    from gz.msgs11.vector3d_pb2 import Vector3d
+    from gz.transport14 import Node
 
 def main():
     model_name = "arm"
